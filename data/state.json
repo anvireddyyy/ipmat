@@ -1,0 +1,14 @@
+{
+  "cycleStartedAt": 1798535811016,
+  "nextResetAt": 1799140611016,
+  "lastResetAt": 1798535811016,
+  "manualUnread": {
+    "person1": false,
+    "person2": false
+  },
+  "maintenance": {
+    "enabled": false,
+    "message": "We are currently performing scheduled maintenance. Please check back shortly.",
+    "updatedAt": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "quant": {
+    "slug": "quant",
+    "label": "Arithmetic",
+    "book": "Book 1 of 5",
+    "title": "Quantitative Ability: Arithmetic",
+    "subtitle": "Percentages, Profit & Loss, SI/CI, Ratios, Averages, Time & Work, TSD — Concepts & Solutions (21 pp.)",
+    "url": "local:book-1-arithmetic.pdf",
+    "pagesHint": 21
+  },
+  "verbal": {
+    "slug": "verbal",
+    "label": "Verbal Ability",
+    "book": "Book 2 of 5",
+    "title": "Verbal Ability",
+    "subtitle": "Reading Comprehension, Para Jumbles, Sentence Completion, Grammar, Vocabulary & Idioms (57 pp.)",
+    "url": "local:book-2-verbal-ability.pdf",
+    "pagesHint": 57
+  },
+  "algebra": {
+    "slug": "algebra",
+    "label": "Algebra & Modern",
+    "book": "Book 3 of 5",
+    "title": "Algebra and Modern Maths",
+    "subtitle": "Quadratics, Sequences, Logarithms, P&C, Probability, Sets, Functions & Matrices (16 pp.)",
+    "url": "local:book-3-algebra-modern-maths.pdf",
+    "pagesHint": 16
+  },
+  "lrdi": {
+    "slug": "lrdi",
+    "label": "LRDI",
+    "book": "Book 4 of 5",
+    "title": "Logical Reasoning & Data Interpretation",
+    "subtitle": "Series, Coding, Directions, Clocks & Calendars, Syllogisms, Seating Puzzles & DI Tables (57 pp.)",
+    "url": "local:book-4-lrdi.pdf",
+    "pagesHint": 57
+  },
+  "exam-toolkit": {
+    "slug": "exam-toolkit",
+    "label": "Geometry & Toolkit",
+    "book": "Book 5 of 5",
+    "title": "Geometry, Number System & Toolkit",
+    "subtitle": "Triangles, Circles, Mensuration, Coordinate & Trig, Number System & Exam Toolkit (19 pp.)",
+    "url": "local:book-5-geometry-ns-toolkit.pdf",
+    "pagesHint": 19
+  }
+}

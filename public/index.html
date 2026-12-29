@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>IPMAT Complete Study Material | IIM Indore, Rohtak &amp; JIPMAT Preparation</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ipmat_theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E11D48'><path d='M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z'/></svg>">
+  <link rel="stylesheet" href="/css/ipmat.css">
+</head>
+<body id="top">
+
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- ==============================================
+       IPMAT COMPLETE STUDY MATERIAL PORTAL
+  ============================================== -->
+  <div id="ipmat-study-app" class="ipmat-container">
+
+    <!-- Unified Single Header Bar -->
+    <div class="ipmat-sticky-top">
+      <header class="ipmat-header">
+        <div class="ipmat-nav-top">
+          <a href="#top" class="ipmat-brand" id="ipmat-brand-link">
+            <div class="ipmat-logo-icon"><svg class="lucide-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div>
+            <div class="ipmat-brand-text">
+              <h1>IPMAT PrepCore</h1>
+              <span>IIM Indore • Rohtak • JIPMAT</span>
+            </div>
+          </a>
+
+          <nav class="header-books-nav" aria-label="Study Books">
+            <div class="module-nav-group">
+              <a href="/reader.html?module=quant" class="module-nav-btn" data-module="quant">
+                <span class="module-dot dot-quant"></span>
+                <span>Arithmetic</span>
+              </a>
+              <a href="/reader.html?module=verbal" class="module-nav-btn" data-module="verbal">
+                <span class="module-dot dot-verbal"></span>
+                <span>Verbal</span>
+              </a>
+              <a href="/reader.html?module=algebra" class="module-nav-btn" data-module="algebra">
+                <span class="module-dot dot-algebra"></span>
+                <span>Algebra &amp; Modern</span>
+              </a>
+              <a href="/reader.html?module=lrdi" class="module-nav-btn" data-module="lrdi">
+                <span class="module-dot dot-lrdi"></span>
+                <span>LRDI</span>
+              </a>
+              <a href="/reader.html?module=exam-toolkit" class="module-nav-btn" data-module="exam-toolkit">
+                <span class="module-dot dot-toolkit"></span>
+                <span>Geometry &amp; Toolkit</span>
+              </a>
+            </div>
+          </nav>
+
+          <div class="ipmat-header-actions">
+            <button type="button" class="ipmat-search-trigger" id="btn-open-search-palette" aria-label="Search exam pattern, cutoffs and syllabus (Ctrl+K)" title="Search pattern, cutoffs & syllabus (Ctrl+K)">
+              <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="ipmat-search-trigger-text">Search</span>
+              <kbd class="kbd-shortcut">Ctrl K</kbd>
+            </button>
+            <button type="button" class="theme-toggle-btn" id="btn-theme-toggle" aria-label="Switch color theme" title="Toggle Dark / Light Theme">
+              <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" class="header-dev-btn btn-open-imp-questions" id="btn-owner-upload" aria-label="Developer & Content Upload Portal" title="Owner Upload Access">
+              <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Centered Reading Column -->
+    <main class="ipmat-workspace">
+      <div class="ipmat-main-column">
+        <!-- Active Search Filter Banner -->
+        <div class="search-filter-banner hidden" id="search-filter-banner">
+          <span id="search-filter-label">Showing matching sections</span>
+          <button type="button" class="search-filter-clear" id="btn-clear-search-filter">Clear filter</button>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="ipmat-hero" aria-label="Course Overview">
+          <div class="ipmat-hero-text">
+            <span class="hero-eyebrow">2026 / 2027 Curriculum</span>
+            <h2>IPMAT Complete <span class="hero-accent-word">Study Material</span></h2>
+            <p>Exam pattern, questions &amp; marks split, historical cutoffs, and official syllabus for IIM Indore, IIM Rohtak &amp; JIPMAT &mdash; open the view-only PDF modules for concepts and practice.</p>
+            <div class="ipmat-hero-badges">
+              <span class="ipmat-tag">IIM Indore IPMAT</span>
+              <span class="ipmat-tag">IIM Rohtak IPMAT</span>
+              <span class="ipmat-tag">JIPMAT (Bodhgaya &amp; Jammu)</span>
+            </div>
+          </div>
+
+          <div class="hero-modules-grid" aria-label="Study Material PDF Modules">
+            <a href="/reader.html?module=quant" class="hero-module-btn">
+              <div class="hero-module-left">
+                <span class="module-dot dot-quant"></span>
+                <div class="hero-module-text">
+                  <div class="hero-module-title">Book 1 &bull; Arithmetic</div>
+                  <div class="hero-module-desc">Percentages, P&amp;L, SI/CI, Ratios &amp; TSD</div>
+                </div>
+              </div>
+              <span class="hero-module-arrow"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+
+            <a href="/reader.html?module=verbal" class="hero-module-btn">
+              <div class="hero-module-left">
+                <span class="module-dot dot-verbal"></span>
+                <div class="hero-module-text">
+                  <div class="hero-module-title">Book 2 &bull; Verbal Ability</div>
+                  <div class="hero-module-desc">RC, Para Jumbles, Grammar &amp; Vocab</div>
+                </div>
+              </div>
+              <span class="hero-module-arrow"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+
+            <a href="/reader.html?module=algebra" class="hero-module-btn">
+              <div class="hero-module-left">
+                <span class="module-dot dot-algebra"></span>
+                <div class="hero-module-text">
+                  <div class="hero-module-title">Book 3 &bull; Algebra &amp; Modern</div>
+                  <div class="hero-module-desc">Quadratics, Series, Logs, P&amp;C &amp; Sets</div>
+                </div>
+              </div>
+              <span class="hero-module-arrow"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+
+            <a href="/reader.html?module=lrdi" class="hero-module-btn">
+              <div class="hero-module-left">
+                <span class="module-dot dot-lrdi"></span>
+                <div class="hero-module-text">
+                  <div class="hero-module-title">Book 4 &bull; LRDI</div>
+                  <div class="hero-module-desc">Series, Coding, Puzzles &amp; DI Tables</div>
+                </div>
+              </div>
+              <span class="hero-module-arrow"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+
+            <a href="/reader.html?module=exam-toolkit" class="hero-module-btn is-wide">
+              <div class="hero-module-left">
+                <span class="module-dot dot-toolkit"></span>
+                <div class="hero-module-text">
+                  <div class="hero-module-title">Book 5 &bull; Geometry, Number System &amp; Toolkit</div>
+                  <div class="hero-module-desc">Triangles, Circles, Mensuration, Trig, Number System, Formula Recall &amp; Mock Tracker</div>
+                </div>
+              </div>
+              <span class="hero-module-arrow"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Pattern, Cutoffs & Syllabus Reference Cards (Zero Concepts / Questions on Main Page) -->
+        <section class="ipmat-content" id="ipmat-chapters-stream">
+          
+    <article class="ipmat-chapter-card" id="exam-overview">
+      <div class="ipmat-chapter-header">
+        <span class="chapter-ghost-num" aria-hidden="true">00</span>
+        <span class="ipmat-chapter-badge">EXAM PATTERN &amp; MARKING</span>
+        <h3 class="ipmat-chapter-title">Exam Pattern, Questions &amp; Marks Breakdown</h3>
+        <div class="ipmat-chapter-subtitle">
+          <span class="topic-chip">IIM Indore IPMAT</span>
+          <span class="topic-chip">IIM Rohtak IPMAT</span>
+          <span class="topic-chip">JIPMAT (Bodhgaya &amp; Jammu)</span>
+          <span class="topic-chip">Marking Schemes &amp; Timing</span>
+        </div>
+      </div>
+      <div class="ipmat-chapter-body">
+        <h4>Comparative Exam Structure</h4>
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>IIM Indore IPMAT</th>
+                <th>IIM Rohtak IPMAT</th>
+                <th>JIPMAT (NTA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sections</strong></td>
+                <td>QA (Short Answer), QA (MCQ), Verbal Ability (MCQ)</td>
+                <td>Quantitative Ability, Logical Reasoning, Verbal Ability</td>
+                <td>Quantitative Aptitude, DILR, Verbal Ability &amp; RC</td>
+              </tr>
+              <tr>
+                <td><strong>Total Questions</strong></td>
+                <td>90 Questions</td>
+                <td>120 Questions</td>
+                <td>100 Questions</td>
+              </tr>
+              <tr>
+                <td><strong>Total Marks</strong></td>
+                <td>360 Marks</td>
+                <td>480 Marks</td>
+                <td>400 Marks</td>
+              </tr>
+              <tr>
+                <td><strong>Total Duration</strong></td>
+                <td>120 Minutes (40 min strict sectional lock)</td>
+                <td>120 Minutes (40 min recommended per section)</td>
+                <td>150 Minutes (no sectional lock)</td>
+              </tr>
+              <tr>
+                <td><strong>Marking Scheme</strong></td>
+                <td>+4 correct; &minus;1 wrong (MCQ); <strong>0 negative on Short Answer</strong></td>
+                <td>+4 correct; &minus;1 wrong (All MCQs)</td>
+                <td>+4 correct; &minus;1 wrong (All MCQs)</td>
+              </tr>
+              <tr>
+                <td><strong>Test Mode</strong></td>
+                <td>Computer-Based Test (CBT)</td>
+                <td>Computer-Based Test (CBT)</td>
+                <td>Computer-Based Test (CBT)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Section-Wise Questions &amp; Marks Split</h4>
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Exam &amp; Section</th>
+                <th>Question Type</th>
+                <th>Questions</th>
+                <th>Max Marks</th>
+                <th>Time Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IIM Indore — QA (SA)</strong></td>
+                <td>Short Answer (No &minus;ve)</td>
+                <td>15</td>
+                <td>60</td>
+                <td>40 min</td>
+              </tr>
+              <tr>
+                <td><strong>IIM Indore — QA (MCQ)</strong></td>
+                <td>Multiple Choice (+4 / &minus;1)</td>
+                <td>30</td>
+                <td>120</td>
+                <td>40 min</td>
+              </tr>
+              <tr>
+                <td><strong>IIM Indore — Verbal Ability</strong></td>
+                <td>Multiple Choice (+4 / &minus;1)</td>
+                <td>45</td>
+                <td>180</td>
+                <td>40 min</td>
+              </tr>
+              <tr>
+                <td><strong>IIM Rohtak — QA / LR / VA</strong></td>
+                <td>Multiple Choice (+4 / &minus;1)</td>
+                <td>40 + 40 + 40</td>
+                <td>160 + 160 + 160</td>
+                <td>120 min</td>
+              </tr>
+              <tr>
+                <td><strong>JIPMAT — QA / DILR / VA&amp;RC</strong></td>
+                <td>Multiple Choice (+4 / &minus;1)</td>
+                <td>33 + 33 + 34</td>
+                <td>132 + 132 + 136</td>
+                <td>150 min</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box callout-trap">
+          <div class="callout-title"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>OFFICIAL NOTIFICATION CHECK</span></div>
+          Question counts, section order, and timing above follow the standard recent IPMAT / JIPMAT format. Always confirm the official IIM Indore, IIM Rohtak, and NTA JIPMAT brochures before exam day.
+        </div>
+      </div>
+    </article>
+
+    <article class="ipmat-chapter-card" id="exam-cutoffs">
+      <div class="ipmat-chapter-header">
+        <span class="chapter-ghost-num" aria-hidden="true">01</span>
+        <span class="ipmat-chapter-badge">CUTOFFS &amp; SCORE TARGETS</span>
+        <h3 class="ipmat-chapter-title">Historical Cutoff Trends &amp; Target Scores</h3>
+        <div class="ipmat-chapter-subtitle">
+          <span class="topic-chip">Sectional Cutoffs</span>
+          <span class="topic-chip">Category Benchmarks</span>
+          <span class="topic-chip">Composite ATS Weightage</span>
+        </div>
+      </div>
+      <div class="ipmat-chapter-body">
+        <h4>IIM Indore Indicative Sectional Cutoff Range (Recent Cycles)</h4>
+        <p>IIM Indore enforces <strong>individual sectional cutoffs across all three sections</strong> (QA-SA, QA-MCQ, Verbal) to qualify for the Personal Interview shortlist.</p>
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>QA (Short Answer / 60)</th>
+                <th>QA (MCQ / 120)</th>
+                <th>Verbal Ability (/ 180)</th>
+                <th>Safe Overall Band (/ 360)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>General</strong></td>
+                <td>20 &ndash; 24 Marks</td>
+                <td>35 &ndash; 44 Marks</td>
+                <td>110 &ndash; 125 Marks</td>
+                <td>180 &ndash; 205+</td>
+              </tr>
+              <tr>
+                <td><strong>EWS</strong></td>
+                <td>12 &ndash; 16 Marks</td>
+                <td>26 &ndash; 34 Marks</td>
+                <td>85 &ndash; 100 Marks</td>
+                <td>145 &ndash; 170+</td>
+              </tr>
+              <tr>
+                <td><strong>NC-OBC</strong></td>
+                <td>12 &ndash; 16 Marks</td>
+                <td>23 &ndash; 30 Marks</td>
+                <td>78 &ndash; 92 Marks</td>
+                <td>130 &ndash; 155+</td>
+              </tr>
+              <tr>
+                <td><strong>SC</strong></td>
+                <td>8 &ndash; 12 Marks</td>
+                <td>16 &ndash; 22 Marks</td>
+                <td>55 &ndash; 70 Marks</td>
+                <td>95 &ndash; 120+</td>
+              </tr>
+              <tr>
+                <td><strong>ST</strong></td>
+                <td>4 &ndash; 8 Marks</td>
+                <td>10 &ndash; 16 Marks</td>
+                <td>40 &ndash; 52 Marks</td>
+                <td>65 &ndash; 88+</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>IIM Rohtak &amp; JIPMAT Overall Cutoffs + Selection Weights</h4>
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Institute</th>
+                <th>Cutoff Basis</th>
+                <th>General Cutoff Range</th>
+                <th>EWS / OBC Safe Range</th>
+                <th>Final Selection Weightage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IIM Indore</strong></td>
+                <td>Mandatory Sectional Cutoffs</td>
+                <td>Section-wise ATS Threshold</td>
+                <td>~70%&ndash;80% of Gen band</td>
+                <td>65% Aptitude Test Score (ATS) + 35% Personal Interview</td>
+              </tr>
+              <tr>
+                <td><strong>IIM Rohtak</strong></td>
+                <td>Overall Composite Score (/ 480)</td>
+                <td>380 &ndash; 410+ Marks</td>
+                <td>325 &ndash; 365+ Marks</td>
+                <td>45% IPMAT Score + 15% PI + 40% Past Academics (10th &amp; 12th)</td>
+              </tr>
+              <tr>
+                <td><strong>IIM Jammu / Bodhgaya (JIPMAT)</strong></td>
+                <td>Overall Percentile / Score (/ 400)</td>
+                <td>290 &ndash; 320+ Marks (97+ %ile)</td>
+                <td>250 &ndash; 285+ Marks</td>
+                <td>IIM Jammu: 100% JIPMAT Score &bull; Bodhgaya: 100% JIPMAT (gender-diverse lists)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box callout-key">
+          <div class="callout-title"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>SELECTION WEIGHTAGE TAKEAWAY</span></div>
+          Clearing sectional cutoffs unlocks the shortlist, while maximising net score boosts your composite ATS rank. Detailed speed drills and section-attempt strategies are inside the <strong>Practise Sets</strong> and <strong>Exam Toolkit</strong> PDFs.
+        </div>
+      </div>
+    </article>
+
+    <article class="ipmat-chapter-card" id="syllabus-quant">
+      <div class="ipmat-chapter-header">
+        <span class="chapter-ghost-num" aria-hidden="true">02</span>
+        <span class="ipmat-chapter-badge">OFFICIAL SYLLABUS</span>
+        <h3 class="ipmat-chapter-title">Quantitative Ability Syllabus &amp; Topic Weightage</h3>
+        <div class="ipmat-chapter-subtitle">
+          <span class="topic-chip">Number System</span>
+          <span class="topic-chip">Arithmetic</span>
+          <span class="topic-chip">Algebra</span>
+          <span class="topic-chip">Geometry</span>
+          <span class="topic-chip">Modern Math</span>
+        </div>
+      </div>
+      <div class="ipmat-chapter-body">
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Exam Topics Covered</th>
+                <th>Indore Share</th>
+                <th>Rohtak / JIPMAT Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arithmetic</strong></td>
+                <td>Percentages, Profit &amp; Loss, SI &amp; CI, Ratio &amp; Proportion, Mixtures &amp; Alligation, Averages, Time &amp; Work, Time Speed &amp; Distance, Races &amp; Clocks</td>
+                <td><span class="weight-badge weight-high">High (12&ndash;16 Qs)</span></td>
+                <td><span class="weight-badge weight-high">Very High (45%+)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Algebra</strong></td>
+                <td>Linear &amp; Quadratic Equations, Inequalities, Modulus, Logarithms, Surds &amp; Indices, Functions, Progressions (AP / GP / HP), Polynomials</td>
+                <td><span class="weight-badge weight-high">High (10&ndash;14 Qs)</span></td>
+                <td><span class="weight-badge weight-med">Medium (20%&ndash;25%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Number System</strong></td>
+                <td>Divisibility Rules, Factors &amp; Divisors, HCF &amp; LCM, Remainders, Unit Digit Cyclicity, Factorials &amp; Trailing Zeros, Base Systems</td>
+                <td><span class="weight-badge weight-med">Medium (4&ndash;7 Qs)</span></td>
+                <td><span class="weight-badge weight-med">Medium (12%&ndash;15%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Geometry &amp; Mensuration</strong></td>
+                <td>Lines &amp; Angles, Triangles, Similarity &amp; Congruence, Polygons, Circles, Chords &amp; Tangents, 2D &amp; 3D Solids, Coordinate Geometry, Basic Trigonometry</td>
+                <td><span class="weight-badge weight-med">Medium (5&ndash;8 Qs)</span></td>
+                <td><span class="weight-badge weight-med">Medium (12%&ndash;18%)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Modern &amp; Higher Math</strong></td>
+                <td>Permutations &amp; Combinations, Probability, Set Theory &amp; Venn Diagrams, Binomial Theorem, Matrices &amp; Determinants (Indore SA focus)</td>
+                <td><span class="weight-badge weight-core">Core (6&ndash;9 Qs)</span></td>
+                <td><span class="weight-badge weight-core">Low&ndash;Med (5%&ndash;10%)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="syllabus-pdf-bar">
+          <span class="syllabus-pdf-note">All formulas, theorems, solved illustrations, and concept sheets are inside the protected Quant PDF.</span>
+          <a href="/reader.html?module=quant" class="syllabus-pdf-cta">
+            <span>Open Quant PDF Module</span>
+            <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ipmat-chapter-card" id="syllabus-verbal">
+      <div class="ipmat-chapter-header">
+        <span class="chapter-ghost-num" aria-hidden="true">03</span>
+        <span class="ipmat-chapter-badge">OFFICIAL SYLLABUS</span>
+        <h3 class="ipmat-chapter-title">Verbal Ability Syllabus &amp; Topic Weightage</h3>
+        <div class="ipmat-chapter-subtitle">
+          <span class="topic-chip">Reading Comprehension</span>
+          <span class="topic-chip">Grammar</span>
+          <span class="topic-chip">Vocabulary</span>
+          <span class="topic-chip">Para Jumbles</span>
+        </div>
+      </div>
+      <div class="ipmat-chapter-body">
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Exam Topics Covered</th>
+                <th>Indore Share</th>
+                <th>Rohtak / JIPMAT Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Reading Comprehension</strong></td>
+                <td>Inference, Main Idea, Author Tone, Direct Fact &amp; Structural Passages (2&ndash;3 RCs in Indore; 1&ndash;2 in Rohtak/JIPMAT)</td>
+                <td><span class="weight-badge weight-high">High (12 Qs)</span></td>
+                <td><span class="weight-badge weight-med">Medium (8&ndash;12 Qs)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Grammar &amp; Usage</strong></td>
+                <td>Subject-Verb Agreement, Tenses, Conditionals, Prepositions, Modifiers, Parallelism, Sentence Correction &amp; Error Spotting</td>
+                <td><span class="weight-badge weight-high">High (8&ndash;12 Qs)</span></td>
+                <td><span class="weight-badge weight-high">High (10&ndash;14 Qs)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Vocabulary &amp; Idioms</strong></td>
+                <td>Word Usage in Context, Synonyms &amp; Antonyms, Idioms &amp; Phrases, Phrasal Verbs, Confusable Words, Foreign Words</td>
+                <td><span class="weight-badge weight-high">High (10&ndash;14 Qs)</span></td>
+                <td><span class="weight-badge weight-high">High (10&ndash;14 Qs)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Para Jumbles &amp; Odd One Out</strong></td>
+                <td>4/5-Sentence Rearrangement (TITA &amp; MCQ), Odd Sentence Removal, Sentence Completion &amp; Cloze Tests</td>
+                <td><span class="weight-badge weight-core">Core (6&ndash;10 Qs)</span></td>
+                <td><span class="weight-badge weight-core">Core (6&ndash;8 Qs)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="syllabus-pdf-bar">
+          <span class="syllabus-pdf-note">Grammar rule tables, high-frequency word lists, and RC frameworks are inside the Verbal PDF.</span>
+          <a href="/reader.html?module=verbal" class="syllabus-pdf-cta">
+            <span>Open Verbal PDF Module</span>
+            <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ipmat-chapter-card" id="syllabus-lrdi">
+      <div class="ipmat-chapter-header">
+        <span class="chapter-ghost-num" aria-hidden="true">04</span>
+        <span class="ipmat-chapter-badge">OFFICIAL SYLLABUS</span>
+        <h3 class="ipmat-chapter-title">LRDI &amp; Data Interpretation Syllabus</h3>
+        <div class="ipmat-chapter-subtitle">
+          <span class="topic-chip">Data Interpretation</span>
+          <span class="topic-chip">Logical Reasoning</span>
+          <span class="topic-chip">Puzzles &amp; Arrangements</span>
+        </div>
+      </div>
+      <div class="ipmat-chapter-body">
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Exam Topics Covered</th>
+                <th>Indore Share</th>
+                <th>Rohtak / JIPMAT Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Data Interpretation (DI)</strong></td>
+                <td>Data Tables, Bar Graphs, Line Charts, Pie Charts, Stacked Charts, Caselets, Missing Data &amp; Ratio/Growth Analysis</td>
+                <td><span class="weight-badge weight-core">1&ndash;2 Sets (in QA MCQ)</span></td>
+                <td><span class="weight-badge weight-high">High (DILR Section)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Arrangements &amp; Puzzles</strong></td>
+                <td>Linear &amp; Circular Seating, Multi-Variable Distribution Grids, Scheduling, Ranking &amp; Comparison</td>
+                <td><span class="weight-badge weight-core">Integrated Logic</span></td>
+                <td><span class="weight-badge weight-high">High (10&ndash;15 Qs)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Analytical &amp; Verbal Logic</strong></td>
+                <td>Blood Relations, Direction Sense, Syllogisms, Number/Letter Series, Coding-Decoding, Clocks, Calendars &amp; Statement-Assumption</td>
+                <td><span class="weight-badge weight-core">&mdash;</span></td>
+                <td><span class="weight-badge weight-high">Very High (20&ndash;25 Qs)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="syllabus-pdf-bar">
+          <span class="syllabus-pdf-note">DI calculation methods, caselet sets, and LR puzzle techniques are inside the LRDI PDF.</span>
+          <a href="/reader.html?module=lrdi" class="syllabus-pdf-cta">
+            <span>Open LRDI PDF Module</span>
+            <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ipmat-chapter-card" id="study-modules">
+      <div class="ipmat-chapter-header">
+        <span class="chapter-ghost-num" aria-hidden="true">05</span>
+        <span class="ipmat-chapter-badge">PDF STUDY PORTAL</span>
+        <h3 class="ipmat-chapter-title">Concepts &amp; Practice (View-Only PDFs Only)</h3>
+        <div class="ipmat-chapter-subtitle">
+          <span class="topic-chip">Quant PDF</span>
+          <span class="topic-chip">Verbal PDF</span>
+          <span class="topic-chip">LRDI PDF</span>
+          <span class="topic-chip">Practise Sets PDF</span>
+          <span class="topic-chip">Exam Toolkit PDF</span>
+        </div>
+      </div>
+      <div class="ipmat-chapter-body">
+        <p>This landing page covers only official exam structure, cutoff marks, and topic syllabi. Every concept note, formula sheet, solved example, and practice drill is housed exclusively inside the 5 view-only PDF readers:</p>
+        <div class="ipmat-table-wrap">
+          <table class="ipmat-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Contents Inside View-Only PDF</th>
+                <th>Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Quant &mdash; Arithmetic (Book 1)</strong></td>
+                <td>Percentages, Profit &amp; Loss, SI/CI, Ratios, Averages, Time &amp; Work, Time Speed Distance (21 pp.)</td>
+                <td><a href="/reader.html?module=quant" class="syllabus-pdf-cta">Open Arithmetic</a></td>
+              </tr>
+              <tr>
+                <td><strong>Verbal Ability (Book 2)</strong></td>
+                <td>Reading Comprehension, Para Jumbles, Odd Sentence, Grammar, Vocabulary &amp; Idioms (57 pp.)</td>
+                <td><a href="/reader.html?module=verbal" class="syllabus-pdf-cta">Open Verbal</a></td>
+              </tr>
+              <tr>
+                <td><strong>Algebra &amp; Modern Maths (Book 3)</strong></td>
+                <td>Quadratics, Inequalities, Sequences, Logs, P&amp;C, Probability, Sets, Functions &amp; Matrices (16 pp.)</td>
+                <td><a href="/reader.html?module=algebra" class="syllabus-pdf-cta">Open Algebra &amp; Modern</a></td>
+              </tr>
+              <tr>
+                <td><strong>Logical Reasoning &amp; DI (Book 4)</strong></td>
+                <td>Series, Coding, Directions, Clocks &amp; Calendars, Blood Relations, Seating &amp; DI Tables (57 pp.)</td>
+                <td><a href="/reader.html?module=lrdi" class="syllabus-pdf-cta">Open LRDI</a></td>
+              </tr>
+              <tr>
+                <td><strong>Geometry, NS &amp; Toolkit (Book 5)</strong></td>
+                <td>Triangles, Circles, Mensuration, Coordinate &amp; Trig, Number System &amp; Exam Toolkit (19 pp.)</td>
+                <td><a href="/reader.html?module=exam-toolkit" class="syllabus-pdf-cta">Open Geometry &amp; Toolkit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- Academic Footer -->
+    <footer class="ipmat-footer">
+      <div class="ipmat-footer-content">
+        <div class="footer-col brand-col">
+          <h4>IPMAT PrepCore Education</h4>
+          <p>Official pattern, cutoff benchmarks, syllabus breakdown, and protected view-only PDF study modules for national IPM entrance examinations.</p>
+          <span class="badge-accredited"><svg class="lucide-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Verified Academic Repository 2026/2027</span></span>
+        </div>
+        <div class="footer-col">
+          <h5>Study Books (PDF)</h5>
+          <ul>
+            <li><a href="/reader.html?module=quant">01 &bull; Arithmetic</a></li>
+            <li><a href="/reader.html?module=verbal">02 &bull; Verbal Ability</a></li>
+            <li><a href="/reader.html?module=algebra">03 &bull; Algebra &amp; Modern</a></li>
+            <li><a href="/reader.html?module=lrdi">04 &bull; LRDI</a></li>
+            <li><a href="/reader.html?module=exam-toolkit">05 &bull; Geometry &amp; Toolkit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Exam Reference</h5>
+          <ul>
+            <li><a href="#exam-overview">Pattern, Questions &amp; Marks</a></li>
+            <li><a href="#exam-cutoffs">Historical Cutoffs &amp; Targets</a></li>
+            <li><a href="#syllabus-quant">Quant Syllabus</a></li>
+            <li><a href="#syllabus-verbal">Verbal Syllabus</a></li>
+            <li><a href="#syllabus-lrdi">LRDI Syllabus</a></li>
+          </ul>
+        </div>
+        <div class="footer-col legal-col">
+          <h5>Institutional &amp; Legal</h5>
+          <ul>
+            <li><a href="javascript:void(0)" id="footer-link-privacy">Privacy Policy</a></li>
+            <li><a href="javascript:void(0)" id="footer-link-terms">Terms &amp; Conditions</a></li>
+            <li><a href="javascript:void(0)" id="footer-link-code">Academic Honor Code</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 IPMAT PrepCore Education System. All rights reserved<span id="portal-status-dot" class="portal-status-dot" title="IPMAT System Status">.</span></span>
+        <span class="system-build">Build v4.8.2-prod<span id="portal-rev-lock" class="portal-rev-lock" title="Academic Server Verification"><svg class="lucide-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></span>
+      </div>
+    </footer>
+
+    <!-- Command-Palette Style Search Modal (Ctrl+K) -->
+    <div class="palette-overlay hidden" id="search-palette-modal" role="dialog" aria-modal="true" aria-labelledby="ipmat-search-input">
+      <div class="palette-card">
+        <div class="palette-input-row">
+          <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" class="ipmat-search-input" id="ipmat-search-input" placeholder="Search exam pattern, cutoffs, marks, syllabus topics..." autocomplete="off">
+          <button type="button" class="palette-close-btn" id="btn-close-search-palette" aria-label="Close search"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="palette-results" id="palette-results"></div>
+        <div class="palette-footer">
+          <span>Type to filter sections &amp; jump directly</span>
+          <span><kbd class="kbd-shortcut">&uarr; &darr;</kbd> Select &bull; <kbd class="kbd-shortcut">Enter</kbd> Jump &bull; <kbd class="kbd-shortcut">Esc</kbd> Close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="terms-modal-overlay hidden" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+      <div class="terms-modal-card">
+        <div class="terms-modal-header">
+          <h3 id="terms-modal-title">Terms &amp; Conditions &bull; IPMAT PrepCore</h3>
+          <button type="button" class="popover-close" id="btn-close-terms" aria-label="Close modal"><svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="terms-modal-body">
+          <h4>1. Academic Use Policy</h4>
+          <p>This repository provides official exam information, cutoff benchmarks, syllabi, and protected PDF study modules specifically structured for IPMAT candidates. All materials are strictly for individual preparation.</p>
+
+          <h4>2. Intellectual Property &amp; Fair Dealing</h4>
+          <p>Modules and syllabi are compiled under academic fair dealing guidelines. Unauthorized duplication, downloading, or redistribution is strictly restricted under institutional policy.</p>
+
+          <h4>3. Examination Structure Advisory</h4>
+          <p>Test formats, sectional timing, cutoffs, and negative marking rules reflect current notifications and remain subject to official revisions by IIM Indore, IIM Rohtak, and the National Testing Agency.</p>
+
+          <h4>4. Data Security &amp; Protocol Authentication</h4>
+          <p>Candidate sessions are protected via end-to-end local terminal isolation. Cryptographic authentication protocol status: <a href="javascript:void(0)" id="portal-protocol-link" class="terms-protocol-link"><span>AES-GCM Protocol Enabled</span><svg class="lucide-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></a>.</p>
+        </div>
+        <div class="terms-modal-footer">
+          <span class="terms-rev-note">Revision 2026.11 &bull; IPMAT Academic Board</span>
+          <button type="button" class="ipmat-btn ipmat-btn-primary" id="btn-accept-terms">I Understand</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==============================================
+       ACADEMIC ACCESS GATE (2-STEP KEY VERIFICATION)
+       Zero private module DOM exists until authenticated
+  ============================================== -->
+  <div id="ipmat-gate-overlay" class="gate-overlay hidden">
+    <div class="gate-card" id="gate-card">
+      <div class="academic-icon-badge">
+        <svg class="lucide-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+
+      <h1 class="gate-title" id="auth-title">Content Upload Console</h1>
+      <p class="gate-subtitle" id="auth-subtitle">Owner Content Lock &bull; Step 1: Enter 4-Digit Primary Key</p>
+
+      <div class="auth-step-progress">
+        <span class="step-badge active" id="step-badge-1">Step 1: Primary</span>
+        <span class="step-connector"></span>
+        <span class="step-badge" id="step-badge-2">Step 2: Security</span>
+      </div>
+
+      <button type="button" class="btn-return-study" id="btn-return-study">
+        <svg class="lucide-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+        <span>Return to Portal (Esc)</span>
+      </button>
+
+      <div class="pin-display-group" id="pin-display-group">
+        <div class="pin-box active-box" data-index="0"></div>
+        <div class="pin-box" data-index="1"></div>
+        <div class="pin-box" data-index="2"></div>
+        <div class="pin-box" data-index="3"></div>
+      </div>
+
+      <input type="password" id="pin-hidden-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+
+      <div class="gate-error-msg" id="login-error"></div>
+
+      <div class="virtual-numpad">
+        <button type="button" class="numpad-key" data-digit="1">1</button>
+        <button type="button" class="numpad-key" data-digit="2">2</button>
+        <button type="button" class="numpad-key" data-digit="3">3</button>
+        <button type="button" class="numpad-key" data-digit="4">4</button>
+        <button type="button" class="numpad-key" data-digit="5">5</button>
+        <button type="button" class="numpad-key" data-digit="6">6</button>
+        <button type="button" class="numpad-key" data-digit="7">7</button>
+        <button type="button" class="numpad-key" data-digit="8">8</button>
+        <button type="button" class="numpad-key" data-digit="9">9</button>
+        <button type="button" class="numpad-key numpad-action" id="numpad-clear">C</button>
+        <button type="button" class="numpad-key" data-digit="0">0</button>
+        <button type="button" class="numpad-key numpad-action" id="numpad-backspace" aria-label="Backspace">
+          <svg class="lucide-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="gate-privacy-footer" id="auth-notice-sub">
+        <svg class="lucide-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Locked for owners to upload &amp; manage study content.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DYNAMIC AUTHENTICATED MODULE CONTAINER (EMPTY UNTIL VERIFIED) -->
+  <div id="module-mount" class="module-mount hidden"></div>
+
+
+  <script src="/js/ipmat.js"></script>
+</body>
+</html>

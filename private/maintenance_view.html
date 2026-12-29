@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPMAT PrepCore — Maintenance</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --mx: 50%;
+      --my: 50%;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040509;
+      color: #f4f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient deep aurora blobs */
+    .maint-aurora {
+      position: fixed;
+      inset: -15%;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(88px);
+      opacity: 0.42;
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+    .maint-aurora::before,
+    .maint-aurora::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+    .maint-aurora::before {
+      width: 52vw;
+      height: 52vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: 6%;
+      left: 8%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.52), rgba(168, 85, 247, 0.16) 55%, transparent 72%);
+    }
+    .maint-aurora::after {
+      width: 48vw;
+      height: 48vw;
+      max-width: 580px;
+      max-height: 580px;
+      bottom: 4%;
+      right: 6%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.44), rgba(59, 130, 246, 0.15) 55%, transparent 72%);
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+
+    #maint-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ambient cursor radial aura */
+    #maint-spotlight {
+      position: fixed;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(129, 140, 248, 0.10) 32%, rgba(7, 8, 13, 0) 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Custom subtle cursor halo on desktop */
+    #maint-cursor-ring {
+      position: fixed;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.45);
+      pointer-events: none;
+      z-index: 3;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .maint-shell {
+      position: relative;
+      z-index: 4;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      perspective: 1000px;
+    }
+
+    .maint-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(155deg, rgba(20, 23, 36, 0.72), rgba(10, 12, 20, 0.84));
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 26px;
+      padding: 40px 34px;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    /* Interactive cursor sheen on the glass card */
+    .maint-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(34, 211, 238, 0.13),
+        rgba(99, 102, 241, 0.06) 40%,
+        transparent 72%
+      );
+      pointer-events: none;
+    }
+
+    .maint-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #a5b4fc;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .maint-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.95);
+      animation: maintPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes maintPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.35); opacity: 0.4; }
+    }
+
+    .maint-message {
+      position: relative;
+      margin: 0 auto;
+      max-width: 470px;
+      font-size: clamp(20px, 3.2vw, 27px);
+      font-weight: 650;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Invisible top-right corner trigger */
+    #maint-corner-trigger {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 46px;
+      height: 46px;
+      z-index: 9999;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      opacity: 0;
+      color: transparent;
+      cursor: default;
+      outline: none;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Passkey & Dashboard Modal */
+    .maint-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(3, 4, 8, 0.78);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .maint-modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(160deg, rgba(22, 25, 38, 0.94), rgba(11, 13, 21, 0.97));
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      text-align: center;
+    }
+
+    .maint-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .maint-modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .maint-close-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .maint-close-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .maint-pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Aesthetic Glass Passkey Bar */
+    .maint-passkey-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(6, 8, 14, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 3px 6px 3px 14px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .maint-passkey-bar:focus-within {
+      border-color: rgba(34, 211, 238, 0.7);
+      box-shadow:
+        0 0 0 3px rgba(34, 211, 238, 0.15),
+        0 0 20px rgba(99, 102, 241, 0.2),
+        inset 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .maint-key-icon {
+      flex-shrink: 0;
+      color: #64748b;
+      margin-right: 9px;
+      transition: color 0.2s ease;
+    }
+
+    .maint-passkey-bar:focus-within .maint-key-icon {
+      color: #22d3ee;
+    }
+
+    .maint-pin-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 10px 6px 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      color: #f8fafc;
+      letter-spacing: 0.12em;
+      outline: none;
+    }
+
+    .maint-pin-input::placeholder {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      color: #64748b;
+      font-size: 13.5px;
+    }
+
+    .maint-eye-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .maint-eye-btn:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .maint-error {
+      margin: 0;
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #fb7185;
+    }
+
+    .maint-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .maint-btn:active {
+      transform: scale(0.985);
+    }
+
+    .maint-btn-primary {
+      background: linear-gradient(135deg, #f8fafc, #cbd5e1);
+      color: #07080d;
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12);
+    }
+
+    .maint-btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .maint-btn-restore {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #022c22;
+      font-weight: 700;
+      padding: 13px 16px;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28);
+    }
+
+    .maint-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .maint-dash-info {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+
+    .maint-dash-label {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .maint-card { padding: 32px 22px; border-radius: 22px; }
+      #maint-cursor-ring { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .maint-aurora, .maint-dot { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="maint-aurora" aria-hidden="true"></div>
+  <canvas id="maint-canvas" aria-hidden="true"></canvas>
+  <div id="maint-spotlight" aria-hidden="true"></div>
+  <div id="maint-cursor-ring" aria-hidden="true"></div>
+
+  <!-- Completely invisible top-right corner trigger -->
+  <button type="button" id="maint-corner-trigger" tabindex="-1" aria-hidden="true"></button>
+
+  <main class="maint-shell">
+    <section class="maint-card" id="maint-card">
+      <div class="maint-badge">
+        <span class="maint-dot"></span>
+        <span>Maintenance</span>
+      </div>
+      <p class="maint-message" id="maint-message-text">__MAINT_MESSAGE__</p>
+    </section>
+  </main>
+
+  <div class="maint-modal-backdrop hidden" id="maint-modal">
+    <div class="maint-modal-card">
+      <!-- PASSKEY ONLY STEP -->
+      <div id="maint-step-pin">
+        <div class="maint-modal-head">
+          <h2>Passkey</h2>
+          <button type="button" class="maint-close-btn" id="maint-close-modal" aria-label="Close">✕</button>
+        </div>
+        <form class="maint-pin-form" id="maint-pin-form" autocomplete="off">
+          <div class="maint-passkey-bar">
+            <svg class="maint-key-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+            <input
+              type="password"
+              id="maint-pin-input"
+              class="maint-pin-input"
+              inputmode="numeric"
+              placeholder="Enter passkey"
+              autocomplete="new-password"
+              maxlength="40"
+              required
+            >
+            <button type="button" class="maint-eye-btn" id="maint-toggle-eye" aria-label="Show passkey">
+              <svg id="maint-eye-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <p class="maint-error hidden" id="maint-pin-error"></p>
+          <button type="submit" class="maint-btn maint-btn-primary" id="maint-pin-submit">Unlock</button>
+        </form>
+      </div>
+
+      <!-- MAINTENANCE REMOVAL DASHBOARD -->
+      <div id="maint-step-dashboard" class="hidden">
+        <div class="maint-modal-head">
+          <h2>Maintenance Dashboard</h2>
+          <button type="button" class="maint-close-btn" id="maint-close-dash" aria-label="Close">✕</button>
+        </div>
+        <div class="maint-dash-info">
+          <span class="maint-dash-label">Status</span>
+          Website paused for all visitors
+        </div>
+        <div class="maint-dash-info">
+          <span class="maint-dash-label">Displayed Notice</span>
+          <span id="maint-dash-message"></span>
+        </div>
+        <p class="maint-error hidden" id="maint-dash-error"></p>
+        <button type="button" class="maint-btn maint-btn-restore" id="maint-btn-remove">
+          Remove Web from Maintenance
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================
+      // INTERACTIVE AURORA COMET & MAGNETIC CONSTELLATION
+      // =====================================================
+      const canvas = document.getElementById('maint-canvas');
+      const spotlight = document.getElementById('maint-spotlight');
+      const cursorRing = document.getElementById('maint-cursor-ring');
+      const card = document.getElementById('maint-card');
+      const ctx = canvas.getContext('2d');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const pointer = {
+        x: width * 0.5,
+        y: height * 0.5,
+        tx: width * 0.5,
+        ty: height * 0.5,
+        active: false
+      };
+
+      const trail = [];
+      const ripples = [];
+      const sparks = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const palette = ['34, 211, 238', '99, 102, 241', '168, 85, 247', '56, 189, 248'];
+      const nodeCount = width < 640 ? 52 : 92;
+      const nodes = [];
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.52,
+          vy: (Math.random() - 0.5) * 0.52,
+          r: 1.2 + Math.random() * 2.1,
+          rgb: palette[i % palette.length]
+        });
+      }
+
+      function spawnSparks(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 1.6 + Math.random() * 3.4;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            rgb: palette[i % palette.length]
+          });
+        }
+      }
+
+      function updatePointer(x, y) {
+        pointer.tx = x;
+        pointer.ty = y;
+        pointer.active = true;
+
+        spotlight.style.left = x + 'px';
+        spotlight.style.top = y + 'px';
+        spotlight.style.opacity = '1';
+
+        cursorRing.style.left = x + 'px';
+        cursorRing.style.top = y + 'px';
+        cursorRing.style.opacity = '1';
+
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (x - rect.left) + 'px');
+          card.style.setProperty('--my', (y - rect.top) + 'px');
+          const nx = (x / Math.max(width, 1)) - 0.5;
+          const ny = (y / Math.max(height, 1)) - 0.5;
+          card.style.transform = `rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
+        }
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target && e.target.id === 'maint-corner-trigger') return;
+        updatePointer(e.clientX, e.clientY);
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1.45)';
+        setTimeout(() => {
+          cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+        }, 120);
+        ripples.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 210, alpha: 0.85, lineWidth: 2 });
+        ripples.push({ x: e.clientX, y: e.clientY, r: 2, maxR: 130, alpha: 0.55, lineWidth: 1.2 });
+        spawnSparks(e.clientX, e.clientY, 14);
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        spotlight.style.opacity = '0';
+        cursorRing.style.opacity = '0';
+        if (card) card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Smooth pointer chase for silky comet ribbon
+        pointer.x += (pointer.tx - pointer.x) * 0.28;
+        pointer.y += (pointer.ty - pointer.y) * 0.28;
+
+        if (pointer.active && !reduceMotion) {
+          trail.push({ x: pointer.x, y: pointer.y, life: 1 });
+          if (trail.length > 26) trail.shift();
+        }
+
+        // Draw luminous gradient ribbon trail
+        for (let i = 1; i < trail.length; i++) {
+          const p0 = trail[i - 1];
+          const p1 = trail[i];
+          const ratio = i / trail.length;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.strokeStyle = `rgba(34, 211, 238, ${(ratio * 0.45 * p1.life).toFixed(3)})`;
+          ctx.lineWidth = ratio * 4.2;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+        for (let i = trail.length - 1; i >= 0; i--) {
+          trail[i].life -= 0.045;
+          if (trail[i].life <= 0) trail.splice(i, 1);
+        }
+
+        // Draw expanding shockwaves
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 4.6;
+          rp.alpha *= 0.94;
+          if (rp.alpha < 0.02 || rp.r > rp.maxR) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(129, 140, 248, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = rp.lineWidth;
+          ctx.stroke();
+        }
+
+        // Draw click/tap sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.95;
+          sp.vy *= 0.95;
+          sp.life -= 0.032;
+          if (sp.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 1.8 * sp.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${sp.rgb}, ${sp.life.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        const linkDist = width < 640 ? 115 : 150;
+        const cursorRadius = 210;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reduceMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+          }
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+          n.x = Math.max(0, Math.min(width, n.x));
+          n.y = Math.max(0, Math.min(height, n.y));
+
+          if (pointer.active && !reduceMotion) {
+            const dx = pointer.x - n.x;
+            const dy = pointer.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < cursorRadius && dist > 1) {
+              const force = (1 - dist / cursorRadius) * 0.72;
+              n.x += (dx / dist) * force * 2.5 - (dy / dist) * force * 1.15;
+              n.y += (dy / dist) * force * 2.5 + (dx / dist) * force * 1.15;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${n.rgb}, 0.78)`;
+          ctx.fill();
+
+          if (pointer.active) {
+            const pd = Math.hypot(pointer.x - n.x, pointer.y - n.y);
+            if (pd < cursorRadius) {
+              const alpha = ((1 - pd / cursorRadius) * 0.52).toFixed(3);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+              ctx.lineWidth = 1.05;
+              ctx.stroke();
+            }
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < linkDist) {
+              const alpha = ((1 - d / linkDist) * 0.18).toFixed(3);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
+              ctx.lineWidth = 0.85;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // =====================================================
+      // INVISIBLE CORNER TRIGGER -> PASSKEY -> REMOVE MAINTENANCE
+      // =====================================================
+      const cornerBtn = document.getElementById('maint-corner-trigger');
+      const modal = document.getElementById('maint-modal');
+      const stepPin = document.getElementById('maint-step-pin');
+      const stepDash = document.getElementById('maint-step-dashboard');
+      const pinForm = document.getElementById('maint-pin-form');
+      const pinInput = document.getElementById('maint-pin-input');
+      const toggleEye = document.getElementById('maint-toggle-eye');
+      const pinError = document.getElementById('maint-pin-error');
+      const pinSubmit = document.getElementById('maint-pin-submit');
+      const closeModalBtn = document.getElementById('maint-close-modal');
+      const closeDashBtn = document.getElementById('maint-close-dash');
+      const dashMessageEl = document.getElementById('maint-dash-message');
+      const dashError = document.getElementById('maint-dash-error');
+      const removeBtn = document.getElementById('maint-btn-remove');
+      const messageEl = document.getElementById('maint-message-text');
+
+      let overrideToken = null;
+
+      function openAuthModal() {
+        overrideToken = null;
+        stepDash.classList.add('hidden');
+        stepPin.classList.remove('hidden');
+        pinInput.value = '';
+        pinInput.type = 'password';
+        pinError.classList.add('hidden');
+        dashError.classList.add('hidden');
+        modal.classList.remove('hidden');
+        setTimeout(() => pinInput.focus(), 40);
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        pinInput.value = '';
+        pinInput.type = 'password';
+      }
+
+      cornerBtn.addEventListener('click', openAuthModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      closeDashBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      if (toggleEye) {
+        toggleEye.addEventListener('click', () => {
+          pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
+          pinInput.focus();
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      pinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pin = String(pinInput.value || '').trim();
+        if (!pin) return;
+
+        pinSubmit.disabled = true;
+        pinError.classList.add('hidden');
+        try {
+          const res = await fetch('/api/study/maint-verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin })
+          });
+          const data = await res.json();
+          if (data && data.success && data.overrideToken) {
+            overrideToken = data.overrideToken;
+            dashMessageEl.textContent = data.message || messageEl.textContent || '';
+            stepPin.classList.add('hidden');
+            stepDash.classList.remove('hidden');
+          } else {
+            pinError.textContent = (data && data.error) || 'Invalid passkey';
+            pinError.classList.remove('hidden');
+            pinInput.select();
+          }
+        } catch (err) {
+          pinError.textContent = 'Connection error';
+          pinError.classList.remove('hidden');
+        } finally {
+          pinSubmit.disabled = false;
+        }
+      });
+
+      removeBtn.addEventListener('click', async () => {
+        if (!overrideToken) return;
+        removeBtn.disabled = true;
+        dashError.classList.add('hidden');
+        try {
+          const res = await fetch('/api/study/maint-disable', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ overrideToken })
+          });
+          const data = await res.json();
+          if (data && data.success) {
+            window.location.href = '/';
+          } else {
+            dashError.textContent = (data && data.error) || 'Failed to remove maintenance mode';
+            dashError.classList.remove('hidden');
+            removeBtn.disabled = false;
+          }
+        } catch (err) {
+          dashError.textContent = 'Connection error';
+          dashError.classList.remove('hidden');
+          removeBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "ipmat-portal-core",
+  "version": "1.0.0",
+  "description": "IPMAT Preparation Study Material & Reference",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "pdfjs-dist": "^6.5.438",
+    "socket.io": "^4.7.5"
+  }
+}

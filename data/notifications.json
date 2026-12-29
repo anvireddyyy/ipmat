@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "accounts": {
+    "person1": {
+      "igsid": null,
+      "linkedAt": null,
+      "lastInboundAt": null,
+      "windowExpiresAt": null
+    },
+    "person2": {
+      "igsid": null,
+      "linkedAt": null,
+      "lastInboundAt": null,
+      "windowExpiresAt": null
+    }
+  },
+  "pendingLinkCodes": {},
+  "conversations": {}
+}

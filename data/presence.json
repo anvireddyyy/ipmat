@@ -1,0 +1,16 @@
+{
+  "person1": {
+    "online": false,
+    "lastSeen": null
+  },
+  "person2": {
+    "online": false,
+    "lastSeen": null
+  },
+  "person1CustomStatus": {
+    "mode": "auto",
+    "amount": 10,
+    "unit": "m",
+    "anchorTs": null
+  }
+}

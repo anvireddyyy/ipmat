@@ -1,0 +1,18 @@
+{
+  "person1": {
+    "id": "person1",
+    "name": "💿",
+    "username": "💿",
+    "bio": "💿",
+    "avatar": "/api/study/res/default-pfp.svg",
+    "color": "#8a3ab9"
+  },
+  "person2": {
+    "id": "person2",
+    "name": "Pataka 😘💥",
+    "username": "pataka",
+    "bio": "✨",
+    "avatar": "/api/study/res/default-pfp.svg",
+    "color": "#4c68d7"
+  }
+}
